@@ -1,46 +1,22 @@
-# Monkey Browser
+# Monkey Browser для iOS
 
-[Скачать сборки](DOWNLOADS.md) · [Все файлы выпуска](https://github.com/lazar2038/monkey-browser/releases/tag/preview-2026.12.24) · [Проверить SHA-256](SHA256SUMS)
+[Инструкция по сборке и запуску](iOS/README.md) · [Контрольные суммы](SHA256SUMS) · [Все платформы](https://github.com/lazar2038/monkey-browser/tree/main)
 
-Ветки по платформам — [macOS](https://github.com/lazar2038/monkey-browser/tree/macos) · [Windows](https://github.com/lazar2038/monkey-browser/tree/windows) · [Android](https://github.com/lazar2038/monkey-browser/tree/android) · [iOS](https://github.com/lazar2038/monkey-browser/tree/ios)
+**Тестовые сборки.** Для Mac используется локальная подпись, загрузчики Windows без подписи, APK подписаны тестовым ключом. Экспериментальные IPA без подписи установить на iPhone нельзя. Не вводите пароли и платёжные данные на устаревших системах.
 
-В репозитории четыре проекта. У каждой платформы общий исходный код для разных версий ОС. Всего собираются 45 тестовых пакетов для 44 версий ОС. Для macOS 14 есть две редакции. В каталог входят 31 пакет для Mac, Windows и Android и 14 экспериментальных архивов iOS без подписи.
-
-| Платформа | Версии ОС | Что получается |
-| --- | --- | --- |
-| [macOS](macOS/) | 10.7, 10.12–10.15, 11–15, 26, 27 | 3 DMG и 10 ZIP. Intel до 15 включительно, Apple Silicon для 26 и 27 |
-| [Windows](Windows/) | XP, Vista, 7, 8, 8.1, 10, 11 | 7 ZIP с загрузчиками и движком. x86 до 8.1 включительно, x64 для 10 и 11 |
-| [Android](Android/) | 7–17 | 11 APK с тестовой подписью. Используется WebView устройства |
-| [iOS](iOS/) | 7–18, 26, 27 | 14 экспериментальных ARM64 IPA. Для iPhone 5s предусмотрены цели iOS 7–12 |
-
-**Установка на iPhone пока недоступна.** Для сборки на устройство нужны совместимые Xcode и iPhoneOS SDK, профиль подготовки и подпись Apple. [Проект Xcode](iOS/MonkeyBrowser.xcodeproj/) лежит в разделе iOS. Версия с названием «Monkey Browser iOS 124 Legacy» предназначена для Mac с OS X Lion.
-
-## Вход в Google
-
-На стартовой странице выберите **«Войти в Google»**. В версии Electron для Mac используйте меню **Google** или ⌘⌥G. Проверьте адрес `https://accounts.google.com/`. После входа открывайте Gmail, Диск и другие сервисы через то же меню или стартовую страницу.
-
-В сборках на Chromium для Mac и Windows авторизация проходит в профиле браузера. В Electron сеанс хранится в отдельном комплектном Chromium, на Android — в выбранном браузере, на iPhone — в окне Safari или в Safari. Эти сеансы не переносятся во встроенные вкладки. Google [может ограничить вход](https://support.google.com/accounts/answer/7675428?hl=ru). [Chrome Sync](https://blog.chromium.org/2021/01/limiting-private-api-availability-in.html) не поддерживается.
-
-На Intel Mac с Sonoma проверено открытие формы входа в сборках для Mac до версии 14 включительно. Реальный аккаунт в тестах не использовался. Проверки файлов, подписей и маршрутизации ссылок описаны в разделах платформ. Запуск на остальных системах требует проверки. На устаревших системах и движках не вводите пароли и платёжные данные.
-
-## Сборка из исходников
-
-Выполняйте команды из корня проекта на Mac. Установите Node.js 22.12+ и выполните `npm ci`. Дополнительные инструменты и команды для отдельных версий перечислены в разделах платформ.
-
-| Команда | Результат |
-| --- | --- |
-| `npm run build:lion` | OS X 10.7 Lion |
-| `npm run build:mac:releases` | ZIP для 10.12–10.15, 11–13, 15, 26 и 27 |
-| `npm run build:mac` и `npm run build:chromium-preview` | Две редакции для Sonoma |
-| `npm run build:windows` | Все версии Windows |
-| `npm run build:android` | Все версии Android |
-| `npm run build:ios:experimental` | Экспериментальные архивы без подписи с Command Line Tools |
-| `npm run build:ios -- 15 16` | Пример компиляции с Xcode и совместимым iPhoneOS SDK |
-
-## Локальный каталог
-
-Файлы сборок сохраняются в `dist/<платформа>/` вне Git. После сборки всех тестовых пакетов выполните `npm run catalog` и откройте `dist/index.html`. У каждой версии есть ссылка на файл, команда сборки и SHA-256. Для архива `dist/Monkey-Browser-Source.zip` берётся текущий коммит Git. Движки и инструменты сборки скачиваются отдельно.
-
-Для автоматической обработки используйте `dist/versions.json`. Проверить все пакеты и архив исходников можно командой `(cd dist && shasum -a 256 -c SHA256SUMS)`.
-
-[Сертификаты НУЦ для Mac](assets/certificates/manifest.json)
+| ОС | Вариант | Скачать | Размер |
+|---|---|---|---|
+| iOS 27 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-27-arm64-experimental-unsigned.ipa) | 24.5 КиБ |
+| iOS 26 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-26-arm64-experimental-unsigned.ipa) | 24.5 КиБ |
+| iOS 18 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-18-arm64-experimental-unsigned.ipa) | 24.5 КиБ |
+| iOS 17 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-17-arm64-experimental-unsigned.ipa) | 24.6 КиБ |
+| iOS 16 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-16-arm64-experimental-unsigned.ipa) | 24.6 КиБ |
+| iOS 15 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-15-arm64-experimental-unsigned.ipa) | 24.5 КиБ |
+| iOS 14 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-14-arm64-experimental-unsigned.ipa) | 24.6 КиБ |
+| iOS 13 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-13-arm64-experimental-unsigned.ipa) | 24.9 КиБ |
+| iOS 12 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-12-arm64-experimental-unsigned.ipa) | 23.8 КиБ |
+| iOS 11 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-11-arm64-experimental-unsigned.ipa) | 23.8 КиБ |
+| iOS 10 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-10-arm64-experimental-unsigned.ipa) | 23.8 КиБ |
+| iOS 9 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-9-arm64-experimental-unsigned.ipa) | 23.8 КиБ |
+| iOS 8 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-8-arm64-experimental-unsigned.ipa) | 23.6 КиБ |
+| iOS 7 | ARM64 · без подписи | [IPA](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-7-arm64-experimental-unsigned.ipa) | 22.4 КиБ |
