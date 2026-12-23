@@ -1,0 +1,16 @@
+.DS_Store
+/build/
+/dist/
+/node_modules/
+
+# Local signing and credentials
+.env
+.env.*
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.mobileprovision
+xcuserdata/
+*.xcuserstate
