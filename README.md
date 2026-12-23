@@ -1,46 +1,21 @@
-# Monkey Browser
+# Monkey Browser для macOS
 
-[Скачать сборки](DOWNLOADS.md) · [Все файлы выпуска](https://github.com/lazar2038/monkey-browser/releases/tag/preview-2026.12.24) · [Проверить SHA-256](SHA256SUMS)
+[Инструкция по сборке и запуску](macOS/README.md) · [Контрольные суммы](SHA256SUMS) · [Все платформы](https://github.com/lazar2038/monkey-browser/tree/main)
 
-Ветки по платформам — [macOS](https://github.com/lazar2038/monkey-browser/tree/macos) · [Windows](https://github.com/lazar2038/monkey-browser/tree/windows) · [Android](https://github.com/lazar2038/monkey-browser/tree/android) · [iOS](https://github.com/lazar2038/monkey-browser/tree/ios)
+**Тестовые сборки.** Для Mac используется локальная подпись, загрузчики Windows без подписи, APK подписаны тестовым ключом. Экспериментальные IPA без подписи установить на iPhone нельзя. Не вводите пароли и платёжные данные на устаревших системах.
 
-В репозитории четыре проекта. У каждой платформы общий исходный код для разных версий ОС. Всего собираются 45 тестовых пакетов для 44 версий ОС. Для macOS 14 есть две редакции. В каталог входят 31 пакет для Mac, Windows и Android и 14 экспериментальных архивов iOS без подписи.
-
-| Платформа | Версии ОС | Что получается |
-| --- | --- | --- |
-| [macOS](macOS/) | 10.7, 10.12–10.15, 11–15, 26, 27 | 3 DMG и 10 ZIP. Intel до 15 включительно, Apple Silicon для 26 и 27 |
-| [Windows](Windows/) | XP, Vista, 7, 8, 8.1, 10, 11 | 7 ZIP с загрузчиками и движком. x86 до 8.1 включительно, x64 для 10 и 11 |
-| [Android](Android/) | 7–17 | 11 APK с тестовой подписью. Используется WebView устройства |
-| [iOS](iOS/) | 7–18, 26, 27 | 14 экспериментальных ARM64 IPA. Для iPhone 5s предусмотрены цели iOS 7–12 |
-
-**Установка на iPhone пока недоступна.** Для сборки на устройство нужны совместимые Xcode и iPhoneOS SDK, профиль подготовки и подпись Apple. [Проект Xcode](iOS/MonkeyBrowser.xcodeproj/) лежит в разделе iOS. Версия с названием «Monkey Browser iOS 124 Legacy» предназначена для Mac с OS X Lion.
-
-## Вход в Google
-
-На стартовой странице выберите **«Войти в Google»**. В версии Electron для Mac используйте меню **Google** или ⌘⌥G. Проверьте адрес `https://accounts.google.com/`. После входа открывайте Gmail, Диск и другие сервисы через то же меню или стартовую страницу.
-
-В сборках на Chromium для Mac и Windows авторизация проходит в профиле браузера. В Electron сеанс хранится в отдельном комплектном Chromium, на Android — в выбранном браузере, на iPhone — в окне Safari или в Safari. Эти сеансы не переносятся во встроенные вкладки. Google [может ограничить вход](https://support.google.com/accounts/answer/7675428?hl=ru). [Chrome Sync](https://blog.chromium.org/2021/01/limiting-private-api-availability-in.html) не поддерживается.
-
-На Intel Mac с Sonoma проверено открытие формы входа в сборках для Mac до версии 14 включительно. Реальный аккаунт в тестах не использовался. Проверки файлов, подписей и маршрутизации ссылок описаны в разделах платформ. Запуск на остальных системах требует проверки. На устаревших системах и движках не вводите пароли и платёжные данные.
-
-## Сборка из исходников
-
-Выполняйте команды из корня проекта на Mac. Установите Node.js 22.12+ и выполните `npm ci`. Дополнительные инструменты и команды для отдельных версий перечислены в разделах платформ.
-
-| Команда | Результат |
-| --- | --- |
-| `npm run build:lion` | OS X 10.7 Lion |
-| `npm run build:mac:releases` | ZIP для 10.12–10.15, 11–13, 15, 26 и 27 |
-| `npm run build:mac` и `npm run build:chromium-preview` | Две редакции для Sonoma |
-| `npm run build:windows` | Все версии Windows |
-| `npm run build:android` | Все версии Android |
-| `npm run build:ios:experimental` | Экспериментальные архивы без подписи с Command Line Tools |
-| `npm run build:ios -- 15 16` | Пример компиляции с Xcode и совместимым iPhoneOS SDK |
-
-## Локальный каталог
-
-Файлы сборок сохраняются в `dist/<платформа>/` вне Git. После сборки всех тестовых пакетов выполните `npm run catalog` и откройте `dist/index.html`. У каждой версии есть ссылка на файл, команда сборки и SHA-256. Для архива `dist/Monkey-Browser-Source.zip` берётся текущий коммит Git. Движки и инструменты сборки скачиваются отдельно.
-
-Для автоматической обработки используйте `dist/versions.json`. Проверить все пакеты и архив исходников можно командой `(cd dist && shasum -a 256 -c SHA256SUMS)`.
-
-[Сертификаты НУЦ для Mac](assets/certificates/manifest.json)
+| ОС | Вариант | Скачать | Размер |
+|---|---|---|---|
+| macOS 27 | Apple Silicon · Chromium 161 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-27-arm64.zip) | 178.2 МиБ |
+| macOS 26 | Apple Silicon · Chromium 161 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-26-arm64.zip) | 178.2 МиБ |
+| macOS 15 | Intel · Chromium 161 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-15-x86_64.zip) | 199.8 МиБ |
+| macOS 14 | Sonoma · Intel · Preview | [DMG](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-Preview-macOS-Intel.dmg) | 203.7 МиБ |
+| macOS 14 | Sonoma · Intel · Electron | [DMG](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.1.2-macOS-Intel.dmg) | 334.8 МиБ |
+| macOS 13 | Intel · Chromium 161 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-13-x86_64.zip) | 199.8 МиБ |
+| macOS 12 | Intel · Chromium 150 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-12-x86_64.zip) | 176.7 МиБ |
+| macOS 11 | Intel · Chromium 138 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-11-x86_64.zip) | 156.1 МиБ |
+| macOS 10.15 | Intel · Chromium 128 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-10.15-x86_64.zip) | 144.7 МиБ |
+| macOS 10.14 | Intel · Chromium 124 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-10.14-x86_64.zip) | 191.0 МиБ |
+| macOS 10.13 | Intel · Chromium 124 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-10.13-x86_64.zip) | 191.0 МиБ |
+| macOS 10.12 | Intel · Chromium 124 | [ZIP](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-0.2.2-macOS-10.12-x86_64.zip) | 191.0 МиБ |
+| macOS 10.7 | Lion · Intel · Legacy 124 | [DMG](https://github.com/lazar2038/monkey-browser/releases/download/preview-2026.12.24/Monkey-Browser-iOS-124-Legacy.dmg) | 192.3 МиБ |
