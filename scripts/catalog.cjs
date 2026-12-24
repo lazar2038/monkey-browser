@@ -3,8 +3,7 @@ const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { releases } = require('../macOS/scripts/targets.cjs');
-const pkg = require('../package.json');
+const { releases, previewVersion, sonomaDMG } = require('../macOS/scripts/targets.cjs');
 
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'dist');
@@ -20,14 +19,14 @@ function add(platform, version, detail, file, command) {
 }
 for (const version of ['27','26','15','14','13','12','11','10.15','10.14','10.13','10.12']) {
   if (version === '14') {
-    add('macOS', version, 'Sonoma · Intel · Preview', 'Monkey-Browser-0.2.2-Preview-macOS-Intel.dmg', 'npm run build:chromium-preview');
-    add('macOS', version, 'Sonoma · Intel · Electron', `Monkey-Browser-${pkg.version}-macOS-Intel.dmg`, 'npm run build:mac');
+    add('macOS', version, 'Sonoma · Intel · Preview', sonomaDMG.preview, 'npm run build:chromium-preview');
+    add('macOS', version, 'Sonoma · Intel · Electron', sonomaDMG.electron, 'npm run build:mac');
     continue;
   }
   const engine = releases.get(version);
   const cpu = engine.arch === 'arm64' ? 'Apple Silicon' : 'Intel';
   add('macOS', version, cpu + ' · Chromium ' + parseInt(engine.version),
-    `Monkey-Browser-0.2.2-macOS-${version}-${engine.arch}.zip`, 'npm run build:mac:releases -- ' + version);
+    `Monkey-Browser-${previewVersion}-macOS-${version}-${engine.arch}.zip`, 'npm run build:mac:releases -- ' + version);
 }
 add('macOS','10.7','Lion · Intel · Legacy 124','Monkey Browser iOS 124 Legacy.dmg','npm run build:lion');
 for (const version of ['11','10','8.1','8','7','Vista','XP']) {

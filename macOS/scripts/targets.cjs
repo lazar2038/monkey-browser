@@ -25,8 +25,14 @@ const arm = snapshot(1763781, '161.0.8204.0', '5483bfdbb2371817d72e5c6cce77cd70c
 const releases = new Map([
   ['10.12', lion], ['10.13', lion], ['10.14', lion],
   ['10.15', catalina], ['11', bigSur], ['12', monterey],
-  // 14 is already packaged as the Preview DMG.
+  // Sonoma has separate Preview and Electron disk images.
   ['13', intel], ['15', intel], ['26', arm], ['27', arm],
 ]);
 
-module.exports = { lion, intel, releases };
+const previewVersion = '0.2.2';
+const sonomaDMG = {
+  preview: `Monkey-Browser-macOS-14-Sonoma-Intel-Preview-${previewVersion}.dmg`,
+  electron: `Monkey-Browser-macOS-14-Sonoma-Intel-Electron-${require('../../package.json').version}.dmg`,
+};
+
+module.exports = { lion, intel, releases, previewVersion, sonomaDMG };
