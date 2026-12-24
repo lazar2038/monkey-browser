@@ -38,7 +38,7 @@ Monkey Browser с вкладками, поиском из адресной ст�
 
 ### Запуск
 
-Откройте `dist/macOS/Monkey-Browser-0.1.2-macOS-Intel.dmg` и перетащите `Monkey Browser.app` в «Программы». Приложение также можно запустить из `dist/macOS/Monkey Browser-darwin-x64/`. У этой локальной сборки подпись ad hoc. Для распространения с обычной проверкой Gatekeeper нужны Developer ID и нотарификация Apple.
+Откройте `dist/macOS/Monkey-Browser-macOS-14-Sonoma-Intel-Electron-0.1.2.dmg` и перетащите `Monkey Browser.app` в «Программы». Приложение также можно запустить из `dist/macOS/Monkey Browser-darwin-x64/`. У этой локальной сборки подпись ad hoc. Для распространения с обычной проверкой Gatekeeper нужны Developer ID и нотарификация Apple.
 
 ### Сборка
 
@@ -73,7 +73,7 @@ npm run build:mac
 
 ## Chromium Preview 0.2 для Intel Mac
 
-`npm run build:chromium-preview` собирает образ `dist/macOS/Monkey-Browser-0.2.2-Preview-macOS-Intel.dmg` из официального снимка Chromium 161.0.8204.0. Сценарий закрепляет ревизию и SHA-256 архива. Preview использует каталог `~/Library/Application Support/Monkey Browser Preview`. Начальный профиль получает сертификаты НУЦ для штатной проверки TLS Chromium. [Исходный проект Chromium](https://www.chromium.org/getting-involved/download-chromium/)
+`npm run build:chromium-preview` собирает образ `dist/macOS/Monkey-Browser-macOS-14-Sonoma-Intel-Preview-0.2.2.dmg` из официального снимка Chromium 161.0.8204.0. Сценарий закрепляет ревизию и SHA-256 архива. Preview использует каталог `~/Library/Application Support/Monkey Browser Preview`. Начальный профиль получает сертификаты НУЦ для штатной проверки TLS Chromium. [Исходный проект Chromium](https://www.chromium.org/getting-involved/download-chromium/)
 
 | Действие | Где открыть |
 | --- | --- |

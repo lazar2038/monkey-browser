@@ -5,6 +5,7 @@ const path = require('node:path');
 const { packager } = require('@electron/packager');
 const { FuseV1Options, FuseVersion, flipFuses } = require('@electron/fuses');
 const pkg = require('../../package.json');
+const { sonomaDMG } = require('./targets.cjs');
 const { packagePreview } = require('./package-chromium-preview.cjs');
 
 const root = path.resolve(__dirname, '../..');
@@ -71,7 +72,7 @@ async function build() {
     run('/usr/bin/ditto', [bundle, path.join(staging, path.basename(bundle))]);
     symlinkSync('/Applications', path.join(staging, 'Applications'));
     run('/usr/bin/hdiutil', ['create', '-ov', '-format', 'UDZO', '-volname', pkg.productName,
-      '-srcfolder', staging, path.join(output, `Monkey-Browser-${pkg.version}-macOS-Intel.dmg`)]);
+      '-srcfolder', staging, path.join(output, sonomaDMG.electron)]);
   } finally {
     rmSync(staging, { recursive: true });
   }

@@ -9,9 +9,9 @@ const macOS = path.join(__dirname, '..');
 const root = path.join(macOS, '..');
 const output = path.join(root, 'dist', 'macOS');
 const build = path.join(root, 'build');
-const previewVersion = '0.2.2';
 const lion = process.argv.includes('--lion');
 const targets = require('./targets.cjs');
+const { previewVersion, sonomaDMG } = targets;
 const release = process.argv.find(arg => arg.startsWith('--target='))?.slice(9);
 const chromium = release === undefined ? (lion ? targets.lion : targets.intel) : targets.releases.get(release);
 if (!chromium || (release && lion)) throw new Error('Неизвестная или несовместимая цель сборки macOS');
@@ -188,7 +188,7 @@ async function packagePreview(embedResources) {
     mkdirSync(staging);
     run('/usr/bin/ditto', [bundle, path.join(staging, bundleName)]);
     symlinkSync('/Applications', path.join(staging, 'Applications'));
-    const image = path.join(output, lion ? `${product}.dmg` : `Monkey-Browser-${previewVersion}-Preview-macOS-Intel.dmg`);
+    const image = path.join(output, lion ? `${product}.dmg` : sonomaDMG.preview);
     run('/usr/bin/hdiutil', ['create', '-ov', '-format', 'UDZO', ...(lion ? ['-fs', 'HFS+'] : []),
       '-volname', product, '-srcfolder', staging, image]);
     run('/usr/bin/hdiutil', ['verify', image]);
