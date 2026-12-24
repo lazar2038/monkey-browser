@@ -22,17 +22,35 @@ const monterey = snapshot(1639788, '150.0.7871.0', '40efc346439dee872303b9fa0334
 const intel = snapshot(1763781, '161.0.8204.0', 'f807459042e976f2ae79a62dbbcfe9c540f5591e93ffb62cd046379c6fed0eeb');
 const arm = snapshot(1763781, '161.0.8204.0', '5483bfdbb2371817d72e5c6cce77cd70cdcfef25428bc570fae0513bab44849b', 'arm64');
 
-const releases = new Map([
-  ['10.12', lion], ['10.13', lion], ['10.14', lion],
-  ['10.15', catalina], ['11', bigSur], ['12', monterey],
+const archives = [
+  ['10.12', 'Sierra', lion],
+  ['10.13', 'High-Sierra', lion],
+  ['10.14', 'Mojave', lion],
+  ['10.15', 'Catalina', catalina],
+  ['11', 'Big-Sur', bigSur],
+  ['12', 'Monterey', monterey],
+  ['13', 'Ventura', intel],
   // Sonoma has separate Preview and Electron disk images.
-  ['13', intel], ['15', intel], ['26', arm], ['27', arm],
-]);
+  ['15', 'Sequoia', intel],
+  ['26', 'Tahoe', arm],
+  ['27', 'Golden-Gate', arm],
+];
+const releases = new Map(archives.map(([version, , engine]) => [version, engine]));
+const names = new Map(archives.map(([version, name]) => [version, name]));
 
 const previewVersion = '0.2.2';
+const prefix = 'Monkey-Browser-macOS';
+function macArchiveName(version) {
+  const engine = releases.get(version);
+  if (!engine) throw new Error(`Нет ZIP для macOS ${version}`);
+  const cpu = engine.arch === 'arm64' ? 'Apple-Silicon' : 'Intel';
+  return `${prefix}-${version}-${names.get(version)}-${cpu}-Preview-${previewVersion}.zip`;
+}
+
+const lionDMG = `${prefix}-10.7-Lion-Intel-Legacy-124.dmg`;
 const sonomaDMG = {
-  preview: `Monkey-Browser-macOS-14-Sonoma-Intel-Preview-${previewVersion}.dmg`,
-  electron: `Monkey-Browser-macOS-14-Sonoma-Intel-Electron-${require('../../package.json').version}.dmg`,
+  preview: `${prefix}-14-Sonoma-Intel-Preview-${previewVersion}.dmg`,
+  electron: `${prefix}-14-Sonoma-Intel-Electron-${require('../../package.json').version}.dmg`,
 };
 
-module.exports = { lion, intel, releases, previewVersion, sonomaDMG };
+module.exports = { lion, intel, releases, previewVersion, macArchiveName, lionDMG, sonomaDMG };
