@@ -14,6 +14,8 @@
 
 ## Версии macOS
 
+Все архивы и образы для Mac начинаются с `Monkey-Browser-macOS-`. Далее указаны версия и название системы, процессор и редакция браузера. Например, сборка для Intel Mac с Ventura называется `Monkey-Browser-macOS-13-Ventura-Intel-Preview-0.2.2.zip`.
+
 | Система | Процессор | Движок | Формат |
 | --- | --- | --- | --- |
 | 10.7 Lion | Intel | Chromium Legacy 124 | DMG |
@@ -53,7 +55,7 @@ npm run build:mac
 
 ## Monkey Browser iOS 124 Legacy
 
-Эта версия предназначена для Intel Mac (x86_64) с **OS X 10.7 Lion**. На iPhone она не запускается. Откройте `dist/macOS/Monkey Browser iOS 124 Legacy.dmg` и перетащите `Monkey Browser iOS 124 Legacy.app` в «Программы». Рекомендуется **10.7.5**. На этой версии [авторы Chromium Legacy проверяли движок](https://github.com/blueboxd/chromium-legacy#system-requirements).
+Эта версия предназначена для Intel Mac (x86_64) с **OS X 10.7 Lion**. На iPhone она не запускается. Откройте `dist/macOS/Monkey-Browser-macOS-10.7-Lion-Intel-Legacy-124.dmg` и перетащите `Monkey Browser iOS 124 Legacy.app` в «Программы». Рекомендуется **10.7.5**. На этой версии [авторы Chromium Legacy проверяли движок](https://github.com/blueboxd/chromium-legacy#system-requirements).
 
 **Используйте сборку только для тестов.** В основе лежит [Chromium Legacy 124.0.6367.207.1](https://github.com/blueboxd/chromium-legacy/releases/tag/stable) от мая 2024 года. В сборке нет современных исправлений безопасности. Не вводите пароли и платёжные данные. Chrome Sync отключён из-за [сбоя при запуске на Lion](https://github.com/blueboxd/chromium-legacy/issues/270).
 
